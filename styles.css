@@ -1,3 +1,9 @@
+@font-face{font-family:"Geist";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/geist-400.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/geist-500.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/geist-600.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/geist-mono-500.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/chakra-petch-700.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/bricolage-800.woff2) format("woff2")}
 :root{color-scheme:dark;--board:#0b2a1c;--mask:#12402a;--mask2:#195437;--gold:#e8c15a;--cu:#b88a3e;--silk:#eef4ea;--mut:#a9c7b2;--sig:#fff3cf;--line:#26523a;--deep:#071c12;--on-gold:#241a08;--on-sig:#2a2108;--ref-bg:var(--board);--ref-ink:var(--silk);--pin:#c9ced6;--gut:76px}
 *{box-sizing:border-box}html{scroll-padding-top:80px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -46,10 +52,6 @@ h1{margin:0 0 22px;font:700 clamp(3rem,8.4vw,5.9rem)/.98 "Chakra Petch","Bricola
 .band{position:relative;height:24px;margin-top:12px;border-radius:4px;background:var(--deep)}.band u{position:absolute;left:36%;width:26%;top:0;bottom:0;border:1px solid var(--gold);border-radius:4px;font-size:.68rem;text-decoration:none;color:var(--gold);text-align:center;line-height:22px;overflow:hidden;white-space:nowrap}
 .band i{position:absolute;top:3px;width:3px;height:18px;border-radius:2px;background:var(--sig);box-shadow:0 0 8px var(--sig);z-index:1;transition:left .4s}
 .fine{margin:12px 0 0;color:var(--mut);font-size:.82rem}.lnk{font:inherit;background:none;border:0;padding:0;color:var(--sig);text-decoration:underline;cursor:pointer}
-.tps{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:44px 0 0;padding:0;list-style:none}
-.tps li{position:relative;padding:18px 16px 14px 44px;border:1px dashed var(--mut);border-radius:6px;background:color-mix(in srgb,var(--mask) 75%,transparent)}
-.tps li::before{content:"";position:absolute;left:14px;top:20px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 40%,transparent 42%),var(--board);border:3px solid var(--gold)}
-.tps span{display:block;color:var(--gold);font:500 .72rem "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.05em}.tps strong{display:block;margin:4px 0 0;font:800 1.4rem "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.01em}.tps em{font-style:normal;color:var(--mut);font-size:.86rem}
 
 .lens{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:24px;color:var(--mut);font-size:.92rem}
 .lens button{font:inherit;font-size:.88rem;padding:6px 14px;border-radius:5px;border:1px solid var(--line);background:none;color:var(--mut);cursor:pointer}.lens button[aria-pressed=true]{background:var(--gold);color:var(--on-gold);border-color:var(--gold);font-weight:600}
@@ -64,8 +66,8 @@ h1{margin:0 0 22px;font:700 clamp(3rem,8.4vw,5.9rem)/.98 "Chakra Petch","Bricola
 .m{margin-top:auto;padding-top:10px}.m strong{display:block;font:500 1.3rem "Geist Mono",monospace;color:var(--sig)}.m span{color:var(--mut);font-size:.82rem}
 #probe{position:fixed;z-index:40;left:0;top:0;pointer-events:none;opacity:0;transform:translate(14px,14px);padding:8px 12px;border:1px solid var(--sig);border-radius:4px;background:var(--deep);color:var(--sig);font:500 .82rem/1.35 "Geist Mono",monospace;max-width:240px;transition:opacity .15s}#probe.on{opacity:1}
 
-.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
-.frame{position:relative;margin:0;padding:10px;border:1px solid var(--mut);border-radius:4px;background:var(--mask)}.frame::before,.frame::after{content:"+";position:absolute;color:var(--gold);font:500 1.2rem/1 "Geist Mono",monospace}.frame::before{left:-8px;top:-10px}.frame::after{right:-8px;bottom:-10px}.frame img{display:block;width:100%;height:auto;border-radius:2px}
+
+
 .job{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
 .when{margin:0;color:var(--gold);font:500 .85rem "Geist Mono",monospace}.org{margin:2px 0 0;color:var(--mut)}.job ul{max-width:64ch;margin:12px 0 0;padding-left:1.1em;color:var(--mut)}.job li{margin-bottom:6px}
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}.skills .part{padding:22px 20px}.skills h3{margin-bottom:6px;font-size:1rem}.skills p{margin:0;color:var(--mut);font-size:.95rem}
@@ -77,7 +79,7 @@ dialog{color:var(--silk);background:var(--board);border:1px solid var(--mut);bor
 .dbody{padding:10px 32px 34px}.dbody h3{margin:24px 0 6px;color:var(--gold)}.dbody p{max-width:68ch;margin:0 0 12px;color:var(--mut)}.dbody table{border-collapse:collapse;margin:14px 0;min-width:280px}.dbody th,.dbody td{text-align:left;padding:8px 14px 8px 0;border-top:1px solid var(--line);font-size:.92rem}.dbody td{color:var(--sig);font-family:"Geist Mono",monospace}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:22px 0}.gal img,video{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line);background:#fff}figure{margin:0}figcaption{margin-top:6px;color:var(--mut);font-size:.86rem}.vid{max-width:560px;margin:22px 0}
 
-@media (max-width:900px){:root{--gut:48px}.board{padding-right:18px;padding-left:calc(var(--gut) + 18px)}.rail{left:24px}.sec::before{left:-46px}.sec::after{left:-26px;width:26px}.hero-in{grid-template-columns:minmax(0,1fr)}.tps{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.feature,.job,.skills,.contact{grid-template-columns:minmax(0,1fr)}.sec{--pt:110px}.dbody{padding:10px 20px 26px}.traces{inset:0 -18px 0 -50px;width:calc(100% + 68px)}}
+@media (max-width:900px){:root{--gut:48px}.board{padding-right:18px;padding-left:calc(var(--gut) + 18px)}.rail{left:24px}.sec::before{left:-46px}.sec::after{left:-26px;width:26px}.hero-in{grid-template-columns:minmax(0,1fr)}.grid,.sec{--pt:110px}.dbody{padding:10px 20px 26px}.traces{inset:0 -18px 0 -50px;width:calc(100% + 68px)}}
 @media (hover:none){#probe{display:none}}
 
 .bgtr{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
@@ -89,11 +91,10 @@ input[type=range]{width:100%;accent-color:var(--sig);height:28px;cursor:pointer}
 .about{display:grid;grid-template-columns:290px minmax(0,1fr);gap:36px;align-items:start}.about img{width:290px;max-width:100%;height:auto;border-radius:6px;border:4px solid var(--gold);box-shadow:0 0 0 8px var(--board),0 0 0 11px var(--cu)}.about p{max-width:66ch;margin:0 0 14px;color:var(--mut)}.about .kicker{color:var(--silk);font:800 1.4rem/1.2 "Bricolage Grotesque",Geist,sans-serif}
 .about .title-block{max-width:520px;margin-top:22px}
 .lc{display:flex;flex-direction:column;gap:12px;align-items:flex-start}.logo{display:block;width:190px;height:124px;max-width:100%;padding:12px;object-fit:contain;border-radius:8px;background:#fff}
-.sec .tps{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px;counter-reset:n}.tps h3{margin:4px 0 6px}.tps p{margin:0;color:var(--mut);font-size:.93rem}
 .pdf{display:block;width:100%;height:760px;margin-top:20px;border:1px solid var(--mut);border-radius:6px;background:#fff}.pdf p{padding:20px;color:#222}
 
 
-@media (max-width:900px){.about,.sec .tps{grid-template-columns:minmax(0,1fr)}.about img{width:210px}.logo{width:170px;height:112px}.pdf{height:520px}}
+@media (max-width:900px){.about{grid-template-columns:minmax(0,1fr)}.about img{width:210px}.logo{width:170px;height:112px}.pdf{height:520px}}
 
 .scope,.card,.conn{--silk:#f2f2f2;--mut:#aaaab4;--line:#2e2e36;--gold:#e9b949;--sig:#e9b949;--deep:#050507;--mask:#17171b;--mask2:#222228;--on-sig:#0a0a0c;--on-gold:#1b1204}
 .doc{margin-top:8px;padding:0}.doc::before{right:auto;left:18px}
@@ -132,26 +133,22 @@ html.booted .hero .status,html.booted .hero .lead,html.booted .hero .cta,html.bo
 html.booted .hero h1{animation:tight 1.1s .35s both cubic-bezier(.2,.8,.2,1)}
 @keyframes fi{from{opacity:0}}@keyframes tight{from{opacity:0;letter-spacing:.12em}}}
 
-.hero .status{position:relative;top:-20px}
+
 
 /* Layer viewer */
 .layers{position:fixed;left:16px;bottom:16px;z-index:45;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.layers>.btn{background:var(--board)}
 #layers-panel{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--mut);border-radius:6px;background:#17171b;color:#f2f2f2;font:500 .85rem "Geist Mono",monospace}#layers-panel[hidden]{display:none}
 #layers-panel label{display:flex;align-items:center;gap:10px;cursor:pointer}#layers-panel input{accent-color:var(--gold)}
-html.no-copper .bgtr,html.no-copper .rail,html.no-copper .sec::after,html.no-copper .tps::before,html.no-copper .tps::after,html.no-copper .tps li::after{opacity:0}
-html.no-silk .part::before,html.no-silk .card::before,html.no-silk .tps span,html.no-silk .pins small,html.no-silk .ends{opacity:0}
+html.no-copper .bgtr,html.no-copper .rail,html.no-copper .sec::after{opacity:0}
+html.no-silk .part::before,html.no-silk .card::before,html.no-silk .pins small,html.no-silk .ends{opacity:0}
 html.no-mask{--board:#7d4623;--mask:#8f5429;--mask2:#a3622f;--cu:#4e2a12;--line:#9c6338;--silk:#fff3e3;--mut:#f0d6bb;--gold:#ffd98a;--sig:#fff3cf;--deep:#5a3118;--on-gold:#3a1f0a;--on-sig:#3a1f0a}
 html.no-mask body{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),linear-gradient(135deg,#8a4f28 0%,#b06f42 22%,#7d4623 48%,#a9683b 74%,#7d4623 100%);background-attachment:fixed}
-html.no-drill .bgtr circle,html.no-drill .sec::before,html.no-drill .tps li::before{opacity:0}
+html.no-drill .bgtr circle,html.no-drill .sec::before{opacity:0}
 /* VCO verification badges */
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none}.badges li{padding:3px 12px;border:1px solid var(--gold);border-radius:99px;color:var(--gold);font:500 .8rem "Geist Mono",monospace}.badges li::before{content:"\2713  ";color:var(--sig)}
-/* Career route: one signal travels through the checkpoints */
-.sec .tps{grid-template-columns:minmax(0,1fr);gap:22px}.tps{position:relative}
-.tps::before{content:"";position:absolute;left:-22px;top:28px;bottom:28px;width:4px;border-radius:2px;background:var(--cu)}
-.tps::after{content:"";position:absolute;left:-22px;top:28px;width:4px;height:calc((100% - 56px) * var(--rp,0));border-radius:2px;background:var(--sig);box-shadow:0 0 12px var(--sig)}
-.tps li::after{content:"";position:absolute;left:-22px;top:26px;width:22px;height:4px;background:var(--cu);transition:background .3s}
-.tps li.on::after{background:var(--sig)}.tps li.on::before{border-color:var(--sig)}
 /* Zoom into a part to open its case study */
 main{transition:filter .4s}html.zoomed main{filter:blur(3px) brightness(.6)}
 @media (prefers-reduced-motion:no-preference){dialog#dlg[open]{animation:zin .45s cubic-bezier(.2,.8,.2,1)}dialog#dlg.out{animation:zout .23s ease-in forwards}dialog#dlg[open]::backdrop{animation:bdin .4s both}@keyframes zin{from{opacity:0;transform:scale(.2)}}@keyframes zout{to{opacity:0;transform:scale(.2)}}@keyframes bdin{from{opacity:0}}}
 @media (max-width:900px){.layers{left:10px;bottom:10px}}
+
+#grid>.card:last-child:nth-child(odd){grid-column:1/-1}

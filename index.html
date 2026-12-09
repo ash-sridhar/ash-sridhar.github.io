@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Ashwath Sridhar | Electrical Engineering, Georgia Tech</title>
-<meta name="description" content="Georgia Tech electrical engineering student seeking Summer 2027 internships and co-ops. Analog IC design in SKY130, embedded firmware, PCB design, and automated hardware test.">
+<meta name="description" content="Georgia Tech electrical engineering student. Analog IC design in SKY130, embedded firmware, PCB design, and automated hardware test.">
 <meta property="og:title" content="Ashwath Sridhar | Electrical Engineering, Georgia Tech">
 <meta property="og:description" content="A portfolio built as a living circuit board. Probe the projects and check the measurements.">
-<meta property="og:image" content="https://ash-sridhar.github.io/keychain-assembled.webp">
+<meta property="og:image" content="https://ash-sridhar.github.io/share-card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ashwath Sridhar, Electrical Engineering at Georgia Tech, beside a ring VCO waveform on a circuit-board background">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ash-sridhar.github.io/share-card.png">
 <link rel="canonical" href="https://ash-sridhar.github.io/">
-<link rel="icon" href="favicon.svg?v=22" type="image/svg+xml"><link rel="icon" href="favicon.png?v=22" type="image/png" sizes="180x180"><link rel="apple-touch-icon" href="favicon.png?v=22">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=22">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=22">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Chakra+Petch:wght@600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg?v=27" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=27" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=27">
+<link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(location.search.indexOf('intro')<0&&(sessionStorage.getItem('booted')||matchMedia('(prefers-reduced-motion:reduce)').matches))document.documentElement.classList.add('booted')}catch(e){}</script>
 <style id="boot-css">#boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--board);background-image:radial-gradient(circle,color-mix(in srgb,var(--gold) 14%,transparent) 1px,transparent 1.5px);background-size:28px 28px;color:var(--silk);animation:fs .01s 6s forwards}
 @keyframes fs{to{visibility:hidden}}
@@ -31,8 +33,8 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
 #boot.go{animation:wipe .9s cubic-bezier(.7,0,.2,1) forwards}#boot.go::after{opacity:1;animation:edge .9s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes wipe{to{clip-path:inset(0 0 0 100%)}}@keyframes edge{to{transform:translateX(100vw)}}</style>
 <noscript><style>#boot{display:none}html:not(.booted){overflow:auto}</style></noscript>
-<link rel="stylesheet" href="styles.css?v=22">
-<script src="content.js?v=22" defer></script><script src="script.js?v=22" defer></script>
+<link rel="stylesheet" href="styles.css?v=27">
+<script src="content.js?v=27" defer></script><script src="script.js?v=27" defer></script>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="boot-in">
@@ -44,7 +46,7 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="bar-in">
   <a class="brand" href="#top"><i></i>Ash Sridhar</a>
-  <nav aria-label="Primary"><a href="#about">About</a><a href="#work">Projects</a><a href="#discovery">Discovery</a><a href="#experience">Experience</a><a href="#goals">Goals</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Primary"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
   <a class="btn sm" href="Ashwath_Sridhar_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
 </div></header>
 
@@ -56,7 +58,6 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
 <section class="hero" id="top" aria-labelledby="h1">
   <div class="hero-in">
     <div>
-      <p class="status"><i></i>Seeking Summer 2027 internship and co-op roles</p>
       <h1 id="h1">Ashwath<br>Sridhar</h1>
       <p class="lead">I'm Ash, a Georgia Tech Electrical Engineering student. From transistor-level circuits to full-scale systems, I build things, measure what happens, and figure out why. This page is a board: scroll to power it, probe a part to read its measurement.</p>
       <p class="cta"><a class="btn" href="Ashwath_Sridhar_Resume.pdf">Download resume</a><a class="btn ghost" href="mailto:ashwathsridhar7@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/ashwath-sridhar1/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
@@ -74,37 +75,14 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
   </div>
 </section>
 
-<section class="sec" id="about" aria-labelledby="about-h">
-  <h2 id="about-h">About me</h2>
-  <div class="about">
-    <img src="ash-headshot.webp" alt="Portrait of Ashwath Sridhar" width="573" height="760" loading="lazy">
-    <div class="panel">
-      <p class="kicker">My Story</p>
-      <p>My interest in engineering started with programming and robotics, where code could turn an idea into something tangible. As I worked on real systems, I became increasingly interested in everything underneath the software: the electrical signals, physical components, timing constraints, and tradeoffs that determine whether hardware behaves the way we expect.</p>
-      <p>I'm now studying electrical engineering at the Georgia Institute of Technology, where my interests are centered around circuit technology and signal processing. I am also drawn to analog and mixed-signal design since it's the point where transistor behavior, circuit architecture, simulation, and physical layout all meet. I enjoy the precision it demands, along with the constant opportunity to learn from unexpected results.</p>
-      <p>That curiosity extends beyond integrated circuits. During a medical-device engineering internship, I validated switching and sensing circuits, programmed embedded interfaces, and automated a lengthy oscilloscope test sequence. Through SiliconJackets and HyTech Racing, I have explored chip design, PCB layout, and embedded firmware.</p>
-      <p>Outside individual technical work, I've enjoyed leading and mentoring programmers on a FIRST Robotics team. Helping a teammate go from being uncertain about a codebase to independently implementing a feature changed how I think about collaboration. I want to keep becoming the kind of engineer who can contribute deeply to technical work while making the people around me stronger.</p>
-      <dl class="title-block"><dt>Based in</dt><dd>Los Angeles, CA</dd><dt>Studying</dt><dd>B.S. Electrical Engineering, Georgia Tech</dd><dt>Focus</dt><dd>Circuit technology, Signal and Information Processing</dd></dl>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="work" aria-labelledby="work-h">
   <h2 id="work-h">Projects</h2>
   <p class="intro">Each part is a project. Hover or tap one to probe its key measurement, and open it for the full case study.</p>
   <div class="lens" role="group" aria-label="Highlight the net for a role">
     <span>Highlight net</span>
-    <button type="button" aria-pressed="true" data-lens="all">All</button><button type="button" aria-pressed="false" data-lens="analog">Analog IC</button><button type="button" aria-pressed="false" data-lens="embedded">Embedded</button><button type="button" aria-pressed="false" data-lens="test">Test and validation</button>
+    <button type="button" aria-pressed="true" data-lens="all">All</button><button type="button" aria-pressed="false" data-lens="analog">Analog IC</button><button type="button" aria-pressed="false" data-lens="embedded">Embedded</button><button type="button" aria-pressed="false" data-lens="test">Test and validation</button><button type="button" aria-pressed="false" data-lens="pcb">PCB design</button>
   </div>
   <div id="grid" class="grid"></div>
-</section>
-
-<section class="sec" id="discovery" aria-labelledby="disc-h">
-  <h2 id="disc-h">Discovery project: flashing keychain PCB</h2>
-  <div class="feature">
-    <figure class="frame"><img src="keychain-assembled.webp" alt="Assembled keychain PCB showing the USB-C connector, LM555 timer, resistors, capacitors, and keyring hole" loading="lazy"></figure>
-    <div class="panel"><p id="disc-sum"></p><p><button class="btn" type="button" id="disc-open">Read the full write-up</button></p></div>
-  </div>
 </section>
 
 <section class="sec" id="experience" aria-labelledby="exp-h">
@@ -130,16 +108,18 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
   </div>
 </section>
 
-<section class="sec" id="goals" aria-labelledby="goals-h">
-  <h2 id="goals-h">Career goals</h2>
-  <p class="intro">My long-term goal is to lead the development of advanced electronic hardware, with a particular interest in analog and mixed-signal integrated circuits, semiconductor devices, and board-level design. I want to work on products where circuit-level decisions affect system-level performance, and build enough breadth to collaborate across design, verification, layout, and testing.</p>
-  <p class="intro">I'm still exploring the exact roles that fit best. Rather than treating that uncertainty as a problem, I see it as a reason to pursue projects and work experiences that make the options tangible. Each test point below is a checkpoint on the route from where I am to the engineer I want to become.</p>
-  <ol class="tps">
-    <li><span>TP1 · Now</span><h3>Strengthen foundations</h3><p>Build fluency in circuit analysis, signal processing, differential equations, device behavior, and electronics. Keep using MATLAB, Python, and lab instruments to connect mathematical models to measured behavior. Seek feedback from classes, technical clubs, and design reviews.</p></li>
-    <li><span>TP2 · Next</span><h3>Go deeper in hardware</h3><p>Develop more complex analog and mixed-signal blocks, strengthen Cadence simulation and layout skills, and pursue opportunities to understand power, noise, timing, and process variation. Continue taking PCB and embedded projects from design through test, not stopping at the schematic.</p></li>
-    <li><span>TP3 · 2027 and beyond</span><h3>Work with industry teams</h3><p>Pursue internships and co-op experiences in circuit design, semiconductor engineering, hardware development, or test engineering. My priorities are strong technical mentorship, ownership of real design problems, and opportunities to see how engineering decisions are made in industry.</p></li>
-    <li><span>TP4 · Long term</span><h3>Engineer complete systems</h3><p>Grow into an engineer who can reason from device physics and signal behavior up through hardware architecture and implementation. I hope to take on increasing design responsibility, lead entire teams, and mentor newer engineers just as others have helped me grow.</p></li>
-  </ol>
+<section class="sec" id="about" aria-labelledby="about-h">
+  <h2 id="about-h">About me</h2>
+  <div class="about">
+    <img src="ash-headshot.webp" alt="Portrait of Ashwath Sridhar" width="573" height="760" loading="lazy">
+    <div class="panel">
+      <p class="kicker">My Story</p>
+      <p>I came to engineering through programming and robotics, where code could turn an idea into something tangible. Working on real systems pulled me toward what sits underneath the software: the electrical signals, components, and timing constraints that decide whether hardware behaves as expected.</p>
+      <p>At Georgia Tech I focus on circuit technology and signal processing, and I'm drawn to analog and mixed-signal design, where transistor behavior, circuit architecture, simulation, and layout all meet. Through a medical-device internship, SiliconJackets, and HyTech Racing, I've validated switching and sensing circuits, designed analog blocks in SKY130, built a PCB, and automated bench tests.</p>
+      <p>I also led and mentored programmers on a FIRST Robotics team, where helping a teammate go from uncertain to shipping a feature on their own changed how I think about collaboration.</p>
+      <dl class="title-block"><dt>Based in</dt><dd>Los Angeles, CA</dd><dt>Studying</dt><dd>B.S. Electrical Engineering, Georgia Tech</dd><dt>Focus</dt><dd>Circuit technology, Signal and Information Processing</dd></dl>
+    </div>
+  </div>
 </section>
 
 <section class="sec" id="resume" aria-labelledby="res-h">
@@ -155,8 +135,7 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
   <h2 id="c-h">Get in touch</h2>
   <div class="conn part" data-ref="J1">
     <div class="conn-l">
-      <p class="status"><i></i>Open to Summer 2027 roles</p>
-      <h3>Internships and co-ops</h3>
+      <h3>Let's connect</h3>
       <p>I'm always interested in learning from engineers, connecting with technical teams, and hearing about opportunities in hardware and semiconductor design. If a project or experience here caught your attention, I'd be glad to talk about it.</p>
       <p>Email is the fastest way to reach me.</p>
     </div>

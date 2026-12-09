@@ -63,16 +63,13 @@
   draw(); if (!still) loop();
 
   /* Projects as components */
-  var lensOf = { vco: ['analog'], switching: ['analog', 'test'], automation: ['test'], ecg: ['analog', 'test'], mcu: ['embedded'], firmware: ['embedded'] };
-  var refs = { vco: 'U2', automation: 'U3', switching: 'Q1', mcu: 'U4', ecg: 'R1', firmware: 'U5' };
-  var order = ['vco', 'automation', 'switching', 'mcu', 'ecg', 'firmware'];
   var byId = function (id) { return P.projects.filter(function (p) { return p.id === id; })[0]; };
-  var list = order.map(byId).filter(Boolean);
+  var list = P.projects, lensOf = {};
+  list.forEach(function (p) { lensOf[p.id] = p.lens || []; });
   var grid = $('#grid');
   grid.innerHTML = list.map(function (p) {
-    return '<article class="card" data-id="' + p.id + '" data-ref="' + refs[p.id] + '" data-m="' + esc(p.metric) + '" data-l="' + esc(p.metricLabel) + '"><p class="when">' + esc(p.period) + '</p><h3><button type="button" class="open" data-id="' + p.id + '">' + esc(p.title) + '</button></h3><p>' + esc(p.teaser) + '</p><ul class="tags">' + p.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p class="m"><strong>' + esc(p.metric) + '</strong><span>' + esc(p.metricLabel) + '</span></p></article>';
+    return '<article class="card" data-id="' + p.id + '" data-ref="' + esc(p.ref) + '" data-m="' + esc(p.metric) + '" data-l="' + esc(p.metricLabel) + '"><p class="when">' + esc(p.period) + '</p><h3><button type="button" class="open" data-id="' + p.id + '">' + esc(p.title) + '</button></h3><p>' + esc(p.teaser) + '</p><ul class="tags">' + p.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p class="m"><strong>' + esc(p.metric) + '</strong><span>' + esc(p.metricLabel) + '</span></p></article>';
   }).join('');
-  $('#disc-sum').textContent = P.discovery.summary;
 
   /* Metrics count up as each project scrolls into view */
   function count(el) {
@@ -187,12 +184,6 @@
       b.lt.style.strokeDasharray = (fr * b.len) + ' ' + b.len;
       b.v.forEach(function (c, n) { c.classList.toggle('on', fr > (n + 1) / (b.v.length + 1)); });
     });
-    var tl = d.querySelector('.tps');
-    if (tl) {
-      var tr = tl.getBoundingClientRect();
-      tl.style.setProperty('--rp', still ? 1 : Math.max(0, Math.min(1, (vh * .62 - tr.top - 28) / Math.max(1, tr.height - 56))));
-      tl.querySelectorAll('li').forEach(function (li) { li.classList.toggle('on', still || li.getBoundingClientRect().top + 28 < vh * .62); });
-    }
   }
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', measure); addEventListener('load', measure);
@@ -210,7 +201,6 @@
     var badges = p.id === 'vco' ? '<ul class="badges"><li>DRC: 0 violations</li><li>LVS: match</li><li>Corners: tt, ff, ss</li><li>Sweep: 0 to 70 °C</li></ul>' : '';
     return '<h2 id="dlg-title">' + esc(p.title) + '</h2><p class="when">' + esc(p.period) + '</p>' + badges + t + sec('Challenge', p.challenge) + sec('Approach', p.approach) + sec('Outcome', p.outcome) + sec('Takeaway', p.takeaway) + gal(g) + vid(p.video) + (p.resource ? '<p><a href="' + p.resource.url + '" target="_blank" rel="noopener noreferrer">' + esc(p.resource.label) + '</a></p>' : '');
   }
-  function disc(x) { return '<h2 id="dlg-title">' + esc(x.title) + '</h2><p>' + esc(x.summary) + '</p>' + x.sections.map(function (s) { return sec(s.heading.replace(/^\d+\s*\/\s*/, ''), s.body); }).join('') + vid(x.video) + gal(x.gallery); }
   var dlg = $('#dlg');
   function show(h, from) {
     probe.classList.remove('on'); $('#dbody').innerHTML = h; dlg.classList.remove('out'); dlg.showModal(); dlg.scrollTop = 0; rt.classList.add('zoomed');
@@ -223,7 +213,6 @@
     dlg.classList.add('out'); setTimeout(function () { dlg.close(); }, 230);
   }
   grid.addEventListener('click', function (e) { var b = e.target.closest('.open'); if (b) show(proj(byId(b.dataset.id)), b.closest('.card')); });
-  $('#disc-open').addEventListener('click', function () { show(disc(P.discovery), this); });
   $('#dlg-x').addEventListener('click', closeDlg);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
   dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeDlg(); });
