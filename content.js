@@ -1,4 +1,4 @@
-/* Portfolio content. Each project: title, period, tags, metric, text sections, gallery, ref (part label) and lens (filter tags). Order here is the order on the page. */
+/* Project data, in display order. */
 window.PORTFOLIO = {
   "person": {
     "name": "Ashwath Sridhar",
@@ -6,35 +6,17 @@ window.PORTFOLIO = {
     "role": "Electrical Engineering Student",
     "school": "Georgia Institute of Technology",
     "location": "Los Angeles, California",
-    "graduation": "December 2028",
+    "graduation": "May 2029",
     "gpa": "4.0",
     "email": "ashwathsridhar7@gmail.com",
     "linkedin": "https://www.linkedin.com/in/ashwath-sridhar1/",
     "resume": "Ashwath_Sridhar_Resume.pdf"
   },
-  "filters": [
-    {
-      "id": "all",
-      "label": "All work"
-    },
-    {
-      "id": "ic",
-      "label": "IC design"
-    },
-    {
-      "id": "embedded",
-      "label": "PCB + embedded"
-    },
-    {
-      "id": "testing",
-      "label": "Test + automation"
-    }
-  ],
   "projects": [
     {
       "id": "vco",
       "number": "01",
-      "title": "Ring VCO + Six-Stage Output Buffer",
+      "title": "Ring VCO and output buffer",
       "eyebrow": "Analog / mixed-signal",
       "category": "ic",
       "featured": true,
@@ -47,12 +29,11 @@ window.PORTFOLIO = {
         "Layout"
       ],
       "metric": "451.2–549.6 MHz",
-      "metricLabel": "tt corner, 0–70°C",
-      "teaser": "Designed a current-starved ring VCO and six-stage tapered output buffer, then verified the full custom layout with clean DRC and LVS.",
-      "challenge": "The project goal was to design a current-starved ring VCO that met a 450–550 MHz target while staying under the power constraint, and then make that signal usable at the system level through a six-stage output buffer that could drive a 1 pF load.",
-      "approach": "I sized and simulated a five-stage oscillator, built a current-mirror bias network, and iterated on the bias point after seeing frequency drift during temperature sweeps. I then connected the oscillator to a tapered six-stage output buffer with progressively stronger inverters. On the layout side, I implemented both blocks in Cadence Virtuoso, working through fingered devices, routing, body ties, guard rings, and physical verification until the complete design was DRC-clean and LVS matched.",
-      "outcome": "At the tt process corner, the design covered 451.2–549.6 MHz over 0–70 °C and met the stated specification. The review also showed a 51.01–51.66% duty cycle, 202.2–205.7 ps rise time, and 37.6–47.5 µW of ring-only power. Separate process-corner checks at 27 °C measured about 704.8 MHz at ff and 314.9 MHz at ss. The combined VCO and output-buffer layout passed DRC with zero violations and achieved a clean LVS match.",
-      "takeaway": "This project showed me that analog design does not stop at the schematic. Device sizing, biasing, simulation, physical layout, and verification all affect the final behavior, and the buffer is just as important as the oscillator when you want a usable output.",
+      "metricLabel": "Simulated at the typical corner, 0–70 °C",
+      "teaser": "I designed a five-stage oscillator and a six-stage buffer to drive a 1 pF load.",
+      "challenge": "The oscillator had to stay between 450 and 550 MHz over temperature and use less than 50 µW. Driving a 1 pF load directly would have changed its behavior.",
+      "approach": "I separated the load from the ring with six progressively larger inverters. When the frequency drifted during the temperature sweep, I lowered the control voltage and lengthened the current-source PMOS devices. I laid out both blocks in Cadence Virtuoso and checked the combined layout in Pegasus.",
+      "outcome": "At the typical process corner, the ring ran at 451.2–549.6 MHz from 0 to 70 °C and consumed 37.6–47.5 µW in simulation. Process variation had a larger effect. At 27 °C, the fast and slow corners gave 704.8 and 314.9 MHz respectively. The layout passed DRC and matched the schematic.",
       "gallery": [
         {
           "image": "vco-layout.webp",
@@ -118,8 +99,8 @@ window.PORTFOLIO = {
     },
     {
       "id": "amp9t",
-      "number": "08",
-      "title": "9T Differential Amplifier in SKY130",
+      "number": "02",
+      "title": "Nine-transistor amplifier",
       "eyebrow": "Analog IC design",
       "category": "analog",
       "image": "9t-schematic.webp",
@@ -130,13 +111,13 @@ window.PORTFOLIO = {
         "Cadence Pegasus",
         "OTA design"
       ],
-      "metric": "7 of 7",
-      "metricLabel": "specs met, one revised (input range)",
+      "metric": "35.3–35.8 dB",
+      "metricLabel": "Simulated DC gain at the typical corner",
       "ref": "U6",
       "lens": [
         "analog"
       ],
-      "teaser": "Designed and verified a 9-transistor differential amplifier in SKY130 with a teammate, simulated across 0 to 70 °C and ss to ff corners, with a DRC- and LVS-clean layout.",
+      "teaser": "A teammate and I designed a three-current-mirror OTA, then traced an input range limit to the PMOS loads.",
       "specs": [
         [
           "Conditions",
@@ -171,10 +152,9 @@ window.PORTFOLIO = {
           "45.8 to 47.7 µW (spec 100 µW or less)"
         ]
       ],
-      "challenge": "With a teammate, I designed a 9-transistor differential amplifier for SiliconJackets’ amplifier IP library in SKY130. The targets at VDD = 1.8 V and a 1 pF load, across 0 to 70 °C and slow to fast process corners, were DC gain of 35 dB or more, 3 dB bandwidth of 200 kHz or more, phase margin of 60° or more, slew rate of 15 V/µs or more, input range of 0.7 to 1.6 V, output swing of 0.15 to 1.65 V, and power of 100 µW or less.",
-      "approach": "I started with hand analysis from the team’s device parameter table and standard OTA formulas, then sized the input pair, PMOS mirror and diode loads, NMOS mirror, and tail source for a 5.2 µA tail current set by an ideal bias source. I then simulated every spec across temperature and the ss, tt, and ff corners, and checked the layout with DRC and LVS.",
-      "outcome": "The input range was the hard spec. Its top edge fell 79 mV short of 1.6 V at 0 °C and 41 mV short at 27 °C, because it follows the gate-source voltage of the PMOS loads (about 0.93 V). Each sizing change I tried gained only 10 to 35 mV and cost gain, phase margin, or mirror ratio, and gain had just 0.34 dB of margin at 70 °C, so we revised the spec to 0.7 to 1.5 V. The measured range is 0.672 to 1.517 V across all corners, 17 mV inside the revised limit, and every other spec passes. All specs also pass at the ss and ff corners, and the layout is DRC and LVS clean.",
-      "takeaway": "The input range was limited by a single device voltage, so no amount of resizing could recover it without giving up gain or phase margin. Tracing the limit to that device, and backing a spec revision with measured data, was a better engineering decision than forcing a sizing that broke other specs.",
+      "challenge": "Our amplifier had to drive 1 pF from a 1.8 V supply. We needed at least 35 dB of gain and 60° of phase margin while keeping power below 100 µW.",
+      "approach": "I sized the input pair, mirrors and loads for a 5.2 µA tail current, then simulated the amplifier across slow, typical and fast process corners from 0 to 70 °C. The PMOS load voltage limited the upper input range. Resizing recovered only 10–35 mV and reduced the margin on other specifications.",
+      "outcome": "At 70 °C, we had just 0.34 dB of gain to spare. We revised the upper input target from 1.6 V to 1.5 V and documented the tradeoff. The simulated input range was 0.672–1.517 V across corners. The layout passed DRC and LVS.",
       "gallery": [
         {
           "image": "9t-schematic.webp",
@@ -219,25 +199,24 @@ window.PORTFOLIO = {
     },
     {
       "id": "pedalbox",
-      "number": "09",
-      "title": "Formula SAE Pedal Box PCB",
+      "number": "03",
+      "title": "Formula SAE brake sensor board",
       "eyebrow": "PCB design / analog signal conditioning",
       "category": "analog",
       "period": "2026 · HyTech Racing",
       "tags": [
         "Altium Designer",
         "INA823",
-        "Instrumentation amplifier",
-        "Analog signal conditioning"
+        "Analog front end"
       ],
       "metric": "≈400×",
-      "metricLabel": "gain on a 1 to 8 mV load-cell signal",
+      "metricLabel": "Designed voltage gain",
       "ref": "U8",
       "lens": [
         "analog",
         "pcb"
       ],
-      "teaser": "Led the schematic and PCB layout of a pedal-box board that amplifies a millivolt load-cell signal for the car’s controller.",
+      "teaser": "I led the schematic and layout for a board that reads brake force from a 1–8 mV load cell.",
       "specs": [
         [
           "Input signal",
@@ -264,19 +243,42 @@ window.PORTFOLIO = {
           "First revision: schematic and layout complete"
         ]
       ],
-      "challenge": "HyTech Racing’s Formula SAE electric car is moving from brake-position sensing to load-cell brake-force measurement, which gives the driver better control of braking force. I led the electrical design and PCB layout of the pedal-box board that supports it. The load cell’s differential output is only about 1 to 8 mV, so the board had to amplify it into a usable analog signal for the vehicle’s central controller. Doing that beneath the pedal box keeps the small signal from picking up noise on the wiring harness.",
-      "approach": "I designed the schematic and layout in Altium Designer. An INA823 instrumentation amplifier with about 400× gain and low-pass filtering scales the signal toward a 0 to 3.3 V output range. A dedicated 3.3 V LDO powers the amplifier and the Wheatstone-bridge load cell for a stable, low-noise supply, and an OPA991 unity-gain buffer provides a low-impedance reference voltage. Molex connectors carry the load-cell signals, the redundant accelerator pedal position sensor (APPS) signals, and the brake overtravel switch (BOTS) connections, and the component placement and routing protect the sensitive analog section inside the compact pedal-box assembly.",
-      "outcome": "The main challenge was keeping the INA823 inside its input common-mode and output-voltage limits. A 5 V load-cell excitation produced about 2.5 V of common-mode voltage, beyond the allowed range with the amplifier on a 3.3 V supply. I moved both the excitation and the amplifier to the regulated 3.3 V rail, which brings the nominal common-mode voltage to about 1.65 V, and added the buffered reference for stability. I completed the schematic and layout for the first revision of the board, which gives the brake load cell a compact analog interface to the vehicle controller and integrates the other required pedal-box signals.",
-      "takeaway": "For a millivolt-level sensor, supply and common-mode headroom matter as much as gain. Checking the amplifier’s limits against the excitation voltage is what drove the decision to power everything from one regulated 3.3 V rail."
+      "challenge": "The brake load cell produces just 1–8 mV. I wanted to amplify that signal under the pedal box, before it traveled down the wiring harness to the vehicle controller.",
+      "approach": "I used an INA823 instrumentation amplifier with low-pass filtering and an OPA991 reference buffer. With 5 V excitation, the bridge sat at about 2.5 V common mode, too high for the amplifier on its 3.3 V supply. Powering both from the regulated 3.3 V rail brought that down to about 1.65 V.",
+      "outcome": "I completed the first schematic and PCB layout in Altium. The board also carries the two accelerator position signals and the brake overtravel switch connections."
+    },
+    {
+      "id": "automation",
+      "number": "04",
+      "title": "Oscilloscope automation",
+      "eyebrow": "Test engineering / Python",
+      "category": "testing",
+      "featured": false,
+      "period": "Summer 2026 · huMannity Medtec",
+      "tags": [
+        "Python",
+        "Oscilloscope",
+        "GUI",
+        "Hardware Test"
+      ],
+      "metric": "8 hr → <3 min",
+      "metricLabel": "full characterization sweep",
+      "teaser": "I wrote a Python GUI to run a 126-point sweep across 18 operating configurations.",
+      "challenge": "Each change to the circuit meant repeating 126 measurements by hand. One pass through all 18 configurations took about a full workday.",
+      "approach": "I wrote a Python script to sequence the test conditions and capture the oscilloscope readings. I added a GUI so the sweep could run without stepping through the scope controls by hand.",
+      "outcome": "The full sweep took less than three minutes. That made it practical to rerun the entire test after a design change.",
+      "ref": "U3",
+      "lens": [
+        "test"
+      ]
     },
     {
       "id": "pcb",
-      "number": "06",
-      "title": "HyTech Flashing Keychain PCB",
+      "number": "05",
+      "title": "USB-C LED keychain",
       "eyebrow": "PCB design / prototyping",
       "category": "embedded",
       "featured": true,
-      "image": "keychain-3d-render.webp",
       "period": "2026 · HyTech Racing",
       "tags": [
         "Altium Designer",
@@ -286,11 +288,10 @@ window.PORTFOLIO = {
       ],
       "metric": "2 layers",
       "metricLabel": "DRC-clean, hardware-verified PCB",
-      "teaser": "Designed, routed, and validated a USB-C powered LED oscillator board, including custom component library work.",
-      "challenge": "Develop a USB-C-powered keychain that adapts HyTech Racing’s Ready-to-Move light concept: a flashing indicator driven by an LM555 timer, with six 0603 LEDs arranged as part of the team logo. The HyTech training module called for a 2 to 5 Hz flash rate and a 53% duty cycle, and the exercise emphasized real electronics constraints and manufacturable layout. I started in mid-September, finished the PCB design in October, and soldered the board at the end of October.",
-      "approach": "I created the LM555 schematic symbol and footprint using the part datasheet, designed the USB-C power and LED-output sections, and configured the timer in astable mode. With a 13 kΩ timing resistor, 100 kΩ timing resistor, and 2.2 µF capacitor, the ideal calculation predicts roughly 3.1 Hz with about a 53% high-time duty cycle. I laid out the custom logo-shaped two-layer board in Altium and verified the fabricated design through hardware testing. The main roadblock was keeping the traces short and clean on such a compact board, which I solved by routing some traces underneath and through components.",
-      "outcome": "The final PCB was DRC-clean and hardware-verified. The most useful part of the process was learning to connect datasheet details to the physical design decisions that determine whether a board can actually be assembled and operated.",
-      "takeaway": "A schematic is only one representation of a product. Library accuracy, footprint orientation, connector details, manufacturing rules, and board-level validation are just as important as the circuit concept.",
+      "teaser": "I laid out, soldered and tested a two-layer board that flashes six LEDs in the HyTech logo.",
+      "challenge": "Fit a USB-C connector, a timer and six LEDs on a board shaped like the HyTech logo. The LEDs needed to flash between 2 and 5 Hz with a duty cycle near 53%.",
+      "approach": "I built the LM555 symbol and footprint from its datasheet, then set the timer up in astable mode. With 13 kΩ, 100 kΩ and 2.2 µF, the calculated flash rate is 3.1 Hz at about 53% duty cycle. I routed traces under components to keep the board compact.",
+      "outcome": "The board passed design rule checks. I assembled it by hand and verified the flashing pattern under USB-C power.",
       "video": {
         "src": "keychain-demo.mp4",
         "poster": "keychain-demo-last.jpg",
@@ -334,35 +335,9 @@ window.PORTFOLIO = {
       ]
     },
     {
-      "id": "automation",
-      "number": "04",
-      "title": "Oscilloscope Automation",
-      "eyebrow": "Test engineering / Python",
-      "category": "testing",
-      "featured": false,
-      "period": "Summer 2026 · huMannity Medtec",
-      "tags": [
-        "Python",
-        "Oscilloscope",
-        "GUI",
-        "Hardware Test"
-      ],
-      "metric": "8 hr → <3 min",
-      "metricLabel": "full characterization sweep",
-      "teaser": "Built a Python-controlled measurement workflow that turned an eight-hour manual process into a repeatable automated sweep.",
-      "challenge": "A characterization procedure involved 126 measurement points across 18 operating configurations. Executing and recording the sweep by hand took roughly eight hours, making repeated testing slow and vulnerable to manual inconsistencies.",
-      "approach": "During my internship, I wrote a custom Python script and GUI to automate the oscilloscope characterization process. The workflow sequenced operating conditions, captured measurements, and reduced the repetitive manual steps that had previously required constant operator involvement.",
-      "outcome": "The complete characterization sweep dropped from about eight hours to under three minutes. That freed engineering time for comparing revisions, troubleshooting hardware, and analyzing results rather than repeatedly driving the same instrument controls by hand.",
-      "takeaway": "Automation is most useful when another engineer can trust it. I want the tools I build to be fast, but also clear enough that someone else can understand and reuse them.",
-      "ref": "U3",
-      "lens": [
-        "test"
-      ]
-    },
-    {
       "id": "switching",
-      "number": "02",
-      "title": "Switching & Signal Validation",
+      "number": "06",
+      "title": "H-bridge validation",
       "eyebrow": "Circuit design / debug",
       "category": "testing",
       "featured": true,
@@ -373,13 +348,12 @@ window.PORTFOLIO = {
         "Circuit Debugging",
         "Validation"
       ],
-      "metric": ">98%",
+      "metric": "98%",
       "metricLabel": "timing accuracy",
-      "teaser": "Traced unexpected H-bridge pulse behavior to a schematic error, corrected the design, and verified greater than 98% timing accuracy with oscilloscope measurements.",
-      "challenge": "During my medical-device engineering internship, I helped validate an H-bridge switching circuit responsible for producing pulses with the intended timing and polarity. Part of the measured waveform did not agree with what the schematic predicted. The key challenge was to distinguish a real circuit problem from a test setup or measurement error, identify its cause, and establish a repeatable way to verify the correction.",
-      "approach": "I measured the switching waveforms on an oscilloscope and compared their timing and polarity against the expected behavior at specific points in the circuit. When the signals diverged, I checked the instrument setup and traced the switching path back through the schematic rather than assuming a faulty component. That systematic comparison exposed an error in the schematic. After the design was corrected, I repeated the validation procedure and characterized fast current transients. The associated 126-point, 18-configuration characterization procedure also motivated a separate Python oscilloscope automation project, documented in the next case study.",
-      "outcome": "After the schematic correction, the switching circuit achieved greater than 98% timing accuracy. I also characterized current spikes on timescales down to approximately 40 ns. The result provided evidence that the corrected switching behavior matched the design intent and that the validation method could capture short transients rather than overlooking them.",
-      "takeaway": "This work taught me to use measurements to eliminate possibilities instead of changing things randomly. A waveform mismatch is a clue: understanding the expected circuit behavior, measurement setup, and signal path is what turns that clue into a verified design improvement.",
+      "teaser": "I tracked a pulse timing mismatch back to a schematic error and characterized current spikes down to 40 ns.",
+      "challenge": "The pulses from an H-bridge didn’t match the expected timing and polarity. I needed to tell whether the mismatch came from the circuit or the measurement setup.",
+      "approach": "I checked the scope setup and compared the measured pulses at successive points along the switching path against the schematic. That exposed a design error, which I corrected before repeating the test.",
+      "outcome": "The correction went into the official design. The circuit achieved 98% timing accuracy, and I measured current spikes as short as 40 ns.",
       "ref": "Q1",
       "lens": [
         "analog",
@@ -388,8 +362,8 @@ window.PORTFOLIO = {
     },
     {
       "id": "ecg",
-      "number": "05",
-      "title": "ECG Signal-Chain Debugging",
+      "number": "07",
+      "title": "ECG signal acquisition",
       "eyebrow": "Analog circuits / biomedical electronics",
       "category": "testing",
       "featured": false,
@@ -402,11 +376,10 @@ window.PORTFOLIO = {
       ],
       "metric": "0.5 mV",
       "metricLabel": "reliable detection threshold",
-      "teaser": "Debugged an ECG acquisition signal chain that missed lower-amplitude R-waves and improved detection by optimizing amplifier gain.",
-      "challenge": "During my medical-device internship, an ECG signal-acquisition board could detect larger cardiac signals but became unreliable when R-wave amplitudes dropped. I needed to determine whether the failure came from the source signal, the acquisition circuitry, or the gain configuration, without blindly replacing components or over-amplifying the input.",
-      "approach": "I began with the expected ECG input and compared it to the board’s actual output, tracing the signal through the acquisition chain. That let me narrow the problem to the amplification stage instead of assuming a defective part. I determined that the existing amplifier gain was not appropriate for the lower-amplitude signals. I adjusted and tested the gain, checking that increased sensitivity did not make the resulting signal unusable.",
-      "outcome": "After the gain adjustment, the acquisition system reliably detected ECG signals with amplitudes down to approximately 0.5 mV. This was a signal-chain configuration issue rather than simply a broken component, and the investigation provided a repeatable way to evaluate lower-amplitude detection.",
-      "takeaway": "Analog debugging requires understanding the complete signal path. An operating point or gain structure can be wrong for the required input range even when every individual component appears to work.",
+      "teaser": "I adjusted the amplifier gain on an ECG board that was missing low-amplitude R-waves.",
+      "challenge": "The board detected larger R-waves reliably but missed smaller ones.",
+      "approach": "I compared the input and output at each stage, narrowed the issue to the amplifier, and retested at a higher gain with low-amplitude inputs.",
+      "outcome": "The board reliably detected R-waves down to about 0.5 mV.",
       "ref": "R1",
       "lens": [
         "analog",
@@ -415,8 +388,8 @@ window.PORTFOLIO = {
     },
     {
       "id": "mcu",
-      "number": "03",
-      "title": "MCU Firmware for PMIC Validation",
+      "number": "08",
+      "title": "Power management IC validation",
       "eyebrow": "Embedded firmware / validation",
       "category": "embedded",
       "featured": false,
@@ -429,20 +402,20 @@ window.PORTFOLIO = {
       ],
       "metric": "99.75%",
       "metricLabel": "measurement accuracy",
-      "teaser": "Programmed embedded MCU firmware to validate PMIC communication and measurement accuracy across a battery-voltage range.",
-      "challenge": "To support a lower-power design, I needed to verify that a microcontroller could communicate reliably with a power management IC at 1.8 V logic while polling at 3 Hz and reporting accurate measurements across the expected battery range.",
-      "approach": "I programmed embedded MCU firmware in Simplicity Studio IDE and used it to validate I²C communication with the PMIC. The test setup checked operation at 1.8 V logic with 3 Hz polling and compared reported measurements against expected values over a 3.5–4.2 V span.",
-      "outcome": "The validation confirmed 99.75% measurement accuracy across 3,600 samples spanning the 3.5–4.2 V range. That result gave confidence that the lower-power design approach was still providing dependable PMIC communication and usable measurement quality.",
-      "takeaway": "I like embedded work most when it directly supports hardware decisions. Firmware can be a practical way to verify whether an electrical design choice will hold up in a real system.",
+      "teaser": "I wrote microcontroller firmware to check battery voltage readings over I²C at 1.8 V logic.",
+      "challenge": "A lower-power design needed reliable communication between a microcontroller and a power management IC at 1.8 V logic.",
+      "approach": "I wrote C firmware in Simplicity Studio to poll the IC over I²C three times per second and compare its readings with the expected battery voltage from 3.5 to 4.2 V.",
+      "outcome": "Across 3,600 samples, the readings reached 99.75% measurement accuracy.",
       "ref": "U4",
       "lens": [
-        "embedded"
+        "embedded",
+        "test"
       ]
     },
     {
       "id": "firmware",
-      "number": "07",
-      "title": "Sensor Interface Firmware",
+      "number": "09",
+      "title": "Temperature sensor firmware",
       "eyebrow": "Embedded systems",
       "category": "embedded",
       "featured": false,
@@ -455,11 +428,10 @@ window.PORTFOLIO = {
       ],
       "metric": "I²C + SPI",
       "metricLabel": "communication interfaces",
-      "teaser": "Developed modular C++ firmware that reads a sensor and controls LEDs based on temperature.",
-      "challenge": "Embedded systems require software that can communicate predictably with physical devices. The goal was to connect a BME280 environmental sensor to an Arduino Uno, handle interface communication, and use the temperature reading to control an LED output.",
-      "approach": "I wrote modular C++ firmware with a hardware abstraction structure, implemented I²C and SPI communication paths, and connected sensor readings to temperature-dependent LED control. I also used GitHub continuous integration to verify builds, reinforcing the value of source control and automated checks even for relatively small hardware projects.",
-      "outcome": "The project demonstrated an end-to-end embedded workflow, from peripheral communication to application logic and build verification. It gave me practice organizing firmware so low-level interactions and higher-level decisions remain understandable.",
-      "takeaway": "I want to continue developing embedded skills that complement my circuit background. Understanding the electrical interface and the firmware using it helps me reason about the system as a whole.",
+      "teaser": "I wrote C++ firmware that reads a BME280 over I²C or SPI and uses the temperature to control LEDs.",
+      "challenge": "Read the same sensor over two different buses without duplicating the LED control logic.",
+      "approach": "I separated the BME280 interface from the temperature logic on an Arduino Uno and set up automated build checks in GitHub.",
+      "outcome": "The same temperature-based LED control works with either I²C or SPI.",
       "ref": "U5",
       "lens": [
         "embedded"
