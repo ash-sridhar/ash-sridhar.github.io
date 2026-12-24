@@ -6,11 +6,11 @@ window.PORTFOLIO = {
     "role": "Electrical Engineering Student",
     "school": "Georgia Institute of Technology",
     "location": "Los Angeles, California",
-    "graduation": "December 2028",
+    "graduation": "May 2029",
     "gpa": "4.0",
     "email": "ashwathsridhar7@gmail.com",
     "linkedin": "https://www.linkedin.com/in/ashwath-sridhar1/",
-    "resume": "Ashwath_Sridhar_Resume.pdf"
+    "resume": "Ashwath_Sridhar_Resume.pdf?v=28"
   },
   "filters": [
     {
