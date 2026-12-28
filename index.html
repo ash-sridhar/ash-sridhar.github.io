@@ -4,19 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Ashwath Sridhar | Electrical Engineering, Georgia Tech</title>
-<meta name="description" content="Georgia Tech electrical engineering student. Analog IC design in SKY130, embedded firmware, PCB design, and automated hardware test.">
-<meta property="og:title" content="Ashwath Sridhar | Electrical Engineering, Georgia Tech">
-<meta property="og:description" content="A portfolio built as a living circuit board. Probe the projects and check the measurements.">
-<meta property="og:image" content="https://ash-sridhar.github.io/share-card.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ashwath Sridhar, Electrical Engineering at Georgia Tech, beside a ring VCO waveform on a circuit-board background">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ash-sridhar.github.io/share-card.png">
+<title>Ashwath Sridhar | Electrical Engineering Portfolio</title>
+<meta name="description" content="Electrical Engineering student at Georgia Tech with experience in PCB design, analog integrated circuits, embedded systems, hardware validation, and test automation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ash-sridhar.github.io/">
+<meta property="og:title" content="Ashwath Sridhar | Electrical Engineering Portfolio">
+<meta property="og:description" content="Electrical Engineering student at Georgia Tech with experience in PCB design, analog integrated circuits, embedded systems, hardware validation, and test automation.">
+<meta property="og:image" content="https://ash-sridhar.github.io/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ashwath Sridhar, Electrical Engineering Portfolio, Georgia Institute of Technology, over a circuit-board background with an oscillator waveform">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ashwath Sridhar | Electrical Engineering Portfolio">
+<meta name="twitter:description" content="Electrical Engineering student at Georgia Tech with experience in PCB design, analog integrated circuits, embedded systems, hardware validation, and test automation.">
+<meta name="twitter:image" content="https://ash-sridhar.github.io/social-card.png">
+<meta name="twitter:image:alt" content="Ashwath Sridhar, Electrical Engineering Portfolio, Georgia Institute of Technology, over a circuit-board background with an oscillator waveform">
 <link rel="canonical" href="https://ash-sridhar.github.io/">
-<link rel="icon" href="favicon.svg?v=29" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=29" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=29">
-<link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg?v=31" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=31" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=31">
+<link rel="preload" href="geist-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(location.search.indexOf('intro')<0&&(sessionStorage.getItem('booted')||matchMedia('(prefers-reduced-motion:reduce)').matches))document.documentElement.classList.add('booted')}catch(e){}</script>
 <style id="boot-css">#boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--board);background-image:radial-gradient(circle,color-mix(in srgb,var(--gold) 14%,transparent) 1px,transparent 1.5px);background-size:28px 28px;color:var(--silk);animation:fs .01s 6s forwards}
 @keyframes fs{to{visibility:hidden}}
@@ -32,9 +39,9 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
 #boot::after{content:"";position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--sig);box-shadow:0 0 28px 8px var(--sig);opacity:0}
 #boot.go{animation:wipe .9s cubic-bezier(.7,0,.2,1) forwards}#boot.go::after{opacity:1;animation:edge .9s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes wipe{to{clip-path:inset(0 0 0 100%)}}@keyframes edge{to{transform:translateX(100vw)}}</style>
-<noscript><style>#boot{display:none}html:not(.booted){overflow:auto}</style></noscript>
-<link rel="stylesheet" href="styles.css?v=29">
-<script src="content.js?v=29" defer></script><script src="script.js?v=29" defer></script>
+<noscript><style>#boot,.menu{display:none}html:not(.booted){overflow:auto}.bar nav{display:flex!important}</style></noscript>
+<link rel="stylesheet" href="styles.css?v=31">
+<script src="content.js?v=31" defer></script><script src="script.js?v=31" defer></script>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="boot-in">
@@ -46,8 +53,9 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="bar-in">
   <a class="brand" href="#top"><i></i>Ash Sridhar</a>
-  <nav aria-label="Primary"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
-  <a class="btn sm" href="Ashwath_Sridhar_Resume.pdf?v=29" target="_blank" rel="noopener noreferrer">Resume</a>
+  <nav id="nav" aria-label="Primary"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="btn sm resume-btn" href="#resume">Resume</a>
+  <button type="button" class="menu" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div></header>
 
 <main id="main" class="board">
@@ -59,15 +67,15 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
   <div class="hero-in">
     <div>
       <h1 id="h1">Ashwath<br>Sridhar</h1>
-      <p class="lead">I'm Ash, I'm an Electrical Engineering student at Georgia Tech interested in hardware design, signal processing and analog electronics. I've worked on everything from medical devices to custom circuit boards for an electric race car.</p>
-      <p class="cta"><a class="btn" href="Ashwath_Sridhar_Resume.pdf?v=29">Download resume</a><a class="btn ghost" href="mailto:ashwathsridhar7@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/ashwath-sridhar1/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-      <dl class="title-block"><dt>Designer</dt><dd>Ashwath Sridhar</dd><dt>School</dt><dd>Georgia Tech, B.S. EE, May 2029</dd><dt>Focus</dt><dd>Hardware design and validation</dd></dl>
+      <p class="lead">I'm Ash, an Electrical Engineering student at Georgia Tech interested in hardware design, signal processing, and analog electronics. I've worked on medical device electronics, designed integrated circuits, and developed circuit boards for a Formula SAE electric race car.</p>
+      <p class="cta"><a class="btn" href="Ashwath_Sridhar_Resume.pdf" download>Download Resume</a><a class="btn ghost" href="mailto:ashwathsridhar7@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/ashwath-sridhar1/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <dl class="title-block"><dt>Designer</dt><dd>Ashwath Sridhar</dd><dt>School</dt><dd>Georgia Tech, B.S. EE, May 2029</dd><dt>Focus</dt><dd>Hardware Design and Validation</dd></dl>
     </div>
     <div class="scope part" data-ref="U1">
       <div class="scope-top"><span>Ring VCO, SKY130</span></div>
       <svg id="wave" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Oscillator waveform drawn at the selected frequency"><g stroke="currentColor" opacity=".14"><path d="M0 37.5H600M0 75H600M0 112.5H600M100 0V150M200 0V150M300 0V150M400 0V150M500 0V150"/></g><path id="trace" fill="none" stroke="var(--sig)" stroke-width="2.5" stroke-linejoin="round"/></svg>
       <p class="read"><output id="val" for="freq">500.0</output><b>MHz</b></p>
-      <label class="sl" for="freq">Drag to sweep the output frequency across the 450 to 550 MHz design band</label>
+      <label class="sl" for="freq">Adjust the frequency from 450 to 550 MHz.</label>
       <input id="freq" type="range" min="450" max="550" step="0.1" value="500">
       <div class="ends" aria-hidden="true"><span>450 MHz</span><span>550 MHz</span></div>
       <p class="fine">Illustrative waveform.</p>
@@ -77,36 +85,31 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
 
 <section class="sec" id="work" aria-labelledby="work-h">
   <h2 id="work-h">Projects</h2>
-  <p class="intro">Each part is a project. Hover or tap one to probe its key measurement, and open it for the full case study.</p>
-  <div class="lens" role="group" aria-label="Highlight the net for a role">
-    <span>Highlight net</span>
-    <button type="button" aria-pressed="true" data-lens="all">All</button><button type="button" aria-pressed="false" data-lens="analog">Analog IC</button><button type="button" aria-pressed="false" data-lens="embedded">Embedded</button><button type="button" aria-pressed="false" data-lens="test">Test and validation</button><button type="button" aria-pressed="false" data-lens="pcb">PCB design</button>
+  <p class="intro">Select a project to explore the design process, technical challenges, and results.</p>
+  <div class="lens" role="group" aria-label="Filter by specialty">
+    <span>Filter by specialty</span>
+    <button type="button" aria-pressed="true" data-lens="all">All</button><button type="button" aria-pressed="false" data-lens="pcb">PCB Design</button><button type="button" aria-pressed="false" data-lens="analog">Analog IC</button><button type="button" aria-pressed="false" data-lens="embedded">Embedded Systems</button><button type="button" aria-pressed="false" data-lens="test">Test &amp; Validation</button>
   </div>
-  <div id="grid" class="grid"></div>
+  <p class="count" id="count" aria-live="polite">Showing all 9 projects</p>
+  <div id="grid" class="grid"><noscript><p>Project case studies need JavaScript. A summary of each is in the <a href="Ashwath_Sridhar_Resume.pdf">resume</a>.</p></noscript></div>
 </section>
 
 <section class="sec" id="experience" aria-labelledby="exp-h">
   <h2 id="exp-h">Education and experience</h2>
-  <article class="job"><div class="lc"><p class="when">Expected May 2029</p><img class="logo" src="gt-logo.webp" alt="Georgia Tech logo" loading="lazy"></div><div><h3>B.S. Electrical Engineering</h3><p class="org">Georgia Institute of Technology</p><ul><li>Concentrating on circuit technology and signal and information processing, with hands-on work in analog IC design, PCB design, and embedded systems.</li></ul></div></article>
-  <article class="job"><div class="lc"><p class="when">May to Aug 2027</p><img class="logo" src="l3harris-logo.webp" alt="L3Harris logo" loading="lazy"></div><div><h3>Incoming Electrical Engineering Intern</h3><p class="org">L3Harris Technologies, Alpharetta, GA</p></div></article>
-  <article class="job"><div class="lc"><p class="when">Jan to May 2027</p><img class="logo" src="cryptic-vector-logo.webp?v=30" alt="Cryptic Vector logo" loading="lazy"></div><div><h3>Incoming Electrical Engineering Co-op</h3><p class="org">Cryptic Vector, Cincinnati, OH</p></div></article>
-  <article class="job"><div class="lc"><p class="when">Jun to Aug 2026</p><img class="logo" src="humanity-logo.webp" alt="huMannity Medtec logo" loading="lazy"></div><div><h3>Hardware Design and Validation Intern</h3><p class="org">huMannity Medtec, Santa Clarita, CA</p><ul>
-    <li>Found and fixed a schematic error in an H-bridge switching circuit from oscilloscope waveforms, then validated pulse timing to over 98% accuracy.</li>
-    <li>Replaced an eight-hour manual oscilloscope characterization with a Python script and GUI that finishes in under three minutes.</li></ul></div></article>
-  <article class="job"><div class="lc"><p class="when">Aug 2026 to present</p><img class="logo" src="siliconjackets-logo.webp" alt="SiliconJackets logo" loading="lazy"></div><div><h3>Analog Design Team Member</h3><p class="org">SiliconJackets, Georgia Tech</p><ul>
-    <li>Designed a five-stage current-starved ring VCO and six-stage tapered buffer in SKY130 covering 450 to 550 MHz over 0 to 70 °C in simulation.</li>
-    <li>Completed full-custom layout in Cadence Virtuoso with zero DRC violations and a clean LVS match, and presented the design review.</li></ul></div></article>
-  <article class="job"><div class="lc"><p class="when">Aug 2026 to present</p><img class="logo" src="hytech-logo.webp" alt="HyTech Racing logo" loading="lazy"></div><div><h3>Electrical Team Member</h3><p class="org">HyTech Racing, Georgia Tech</p><ul>
-    <li>Designed a two-layer USB-C powered PCB in Altium with an LM555 astable oscillator and six-LED array, and verified it on hardware.</li>
-    <li>Wrote modular C++ firmware for a BME280 sensor over I²C and SPI with GitHub continuous integration checks.</li></ul></div></article>
-  </section>
+  <article class="job"><div class="lc"><p class="when">Expected May 2029</p><img class="logo" src="gt-logo.webp" alt="Georgia Tech logo" width="345" height="408" loading="lazy"></div><div><h3>B.S. Electrical Engineering</h3><p class="org">Georgia Institute of Technology</p><p class="meta">GPA 4.0/4.0<br>Threads: Circuit Technology and Signal &amp; Information Processing</p></div></article>
+  <article class="job"><div class="lc"><p class="when">May–Aug 2027</p><img class="logo" src="l3harris-logo.webp" alt="L3Harris Technologies logo" width="400" height="300" loading="lazy"></div><div><h3>Incoming Electrical Engineering Intern</h3><p class="org">L3Harris Technologies · Alpharetta, GA</p></div></article>
+  <article class="job"><div class="lc"><p class="when">Jan–May 2027</p><img class="logo" src="cryptic-vector-logo.webp" alt="Cryptic Vector logo" width="600" height="545" loading="lazy"></div><div><h3>Incoming Electrical Engineering Co-op</h3><p class="org">Cryptic Vector · Cincinnati, OH</p></div></article>
+  <article class="job"><div class="lc"><p class="when">Jun–Aug 2026</p><img class="logo" src="humanity-logo.webp" alt="huMannity Medtec logo" width="464" height="520" loading="lazy"></div><div><h3>Electrical Engineering Intern</h3><p class="org">huMannity Medtec · Santa Clarita, CA</p><ul><li>Automated a 126-point oscilloscope characterization process using Python, reducing testing time from eight hours to under three minutes.</li><li>Identified and corrected an H-bridge schematic error, achieving 98% pulse timing accuracy and characterizing 40 ns current transients.</li><li>Developed embedded firmware to validate power management IC measurements with 99.75% accuracy across 3,600 samples.</li></ul></div></article>
+  <article class="job"><div class="lc"><p class="when">Aug 2026–Present</p><img class="logo" src="siliconjackets-logo.webp" alt="SiliconJackets logo" width="520" height="503" loading="lazy"></div><div><h3>Analog &amp; Mixed-Signal Design Team Member</h3><p class="org">SiliconJackets · Georgia Tech</p><ul><li>Designed a five-stage current-starved ring VCO and six-stage output buffer in SKY130 CMOS, achieving 451.2–549.6 MHz in simulation at the typical process corner.</li><li>Designed a nine-transistor differential amplifier with a teammate, achieving 35.3–35.8 dB gain and approximately 70° phase margin in simulation.</li><li>Completed full-custom IC layouts and verified DRC and LVS compliance using Cadence Virtuoso and Pegasus.</li></ul></div></article>
+  <article class="job"><div class="lc"><p class="when">Aug 2026–Present</p><img class="logo" src="hytech-logo.webp" alt="HyTech Racing logo" width="122" height="123" loading="lazy"></div><div><h3>Electrical Team Member</h3><p class="org">HyTech Racing · Georgia Tech</p><ul><li>Led the schematic design and PCB layout of a brake load-cell interface for a Formula SAE electric race car using Altium Designer.</li><li>Designed, assembled, and validated a two-layer USB-C-powered PCB featuring an LM555 oscillator and six-LED array.</li><li>Developed C++ firmware for a BME280 environmental sensor using I²C and SPI communication.</li></ul></div></article>
+</section>
 
 <section class="sec" id="skills" aria-labelledby="sk-h">
   <h2 id="sk-h">Skills</h2>
   <div class="skills">
-    <div class="part" data-ref="BOM1"><h3>Hardware</h3><p>PCB design and layout, schematic capture, circuit design and analysis, analog and digital circuits, board bring-up, hardware validation, root-cause analysis, signal integrity, embedded systems, MCU programming, CMOS design, DRC/LVS, soldering</p></div>
-    <div class="part" data-ref="BOM2"><h3>Software and test equipment</h3><p>Altium Designer, Cadence Virtuoso, Cadence Pegasus, LTspice, MATLAB, Simplicity Studio, Git, GitHub CI, oscilloscope, function generator, DC power supply, digital multimeter, differential probe</p></div>
-    <div class="part" data-ref="BOM3"><h3>Programming and protocols</h3><p>Python, C++, C, Java, HTML, CSS, I²C, SPI, UART, CAN, USB-C</p></div>
+    <div class="part" data-ref="BOM1"><h3>Hardware &amp; Circuit Design</h3><p>PCB design and layout, schematic capture, analog and digital circuits, hardware validation, board bring-up, embedded systems, CMOS IC design, signal integrity, DRC/LVS, circuit debugging, soldering</p></div>
+    <div class="part" data-ref="BOM2"><h3>Software &amp; Test Equipment</h3><p>Altium Designer, Cadence Virtuoso, Cadence Maestro, Cadence Pegasus, LTspice, MATLAB, Simplicity Studio, Git, GitHub CI, oscilloscopes, function generators, DC power supplies, digital multimeters, differential probes</p></div>
+    <div class="part" data-ref="BOM3"><h3>Programming &amp; Interfaces</h3><p>Python, C++, C, Java, HTML, CSS, I²C, SPI, UART, CAN, USB-C</p></div>
   </div>
 </section>
 
@@ -115,21 +118,19 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
   <div class="about">
     <img src="ash-headshot.webp" alt="Portrait of Ashwath Sridhar" width="573" height="760" loading="lazy">
     <div class="panel">
-      <p class="kicker">My Story</p>
       <p>I first got into engineering through programming and FIRST Robotics. I started out writing code for our robot, but over time I became more interested in how the electronics worked and what went into designing the hardware itself.</p>
-      <p>I'm currently studying Electrical Engineering at Georgia Tech, with interests in circuit design, embedded systems, and hardware validation. During my internship at huMannity Medtec, I worked on medical device electronics, developed embedded firmware, and automated circuit testing.</p>
-       <p>Outside of class, I'm part of SiliconJackets, where I design analog integrated circuits, and HyTech Racing, where I've worked on the electronics for our Formula SAE electric race car.</p>
-      <dl class="title-block"><dt>Based in</dt><dd>Los Angeles, CA</dd><dt>Studying</dt><dd>B.S. Electrical Engineering, Georgia Tech</dd><dt>Focus</dt><dd>Circuit technology, Signal and Information Processing</dd></dl>
+      <p>During my internship at huMannity Medtec, I worked on medical device electronics, developed embedded firmware, and automated circuit testing.</p>
+      <p>At Georgia Tech, I'm part of SiliconJackets, where I design analog integrated circuits, and HyTech Racing, where I've worked on the electronics for our Formula SAE electric race car.</p>
+      <dl class="title-block"><dt>Based in</dt><dd>Los Angeles, CA</dd><dt>Studying</dt><dd>B.S. Electrical Engineering, Georgia Tech</dd><dt>Focus</dt><dd>Circuit Technology and Signal &amp; Information Processing</dd></dl>
     </div>
   </div>
 </section>
 
 <section class="sec" id="resume" aria-labelledby="res-h">
   <h2 id="res-h">Resume</h2>
-  <p class="intro">View my resume here, open it in a new tab, or download a copy.</p>
   <div class="doc part" data-ref="DOC1">
-    <div class="doc-bar"><span class="tag">PDF</span><span class="doc-name">Ashwath_Sridhar_Resume.pdf</span><span class="doc-actions"><a class="btn sm" href="Ashwath_Sridhar_Resume.pdf?v=29" target="_blank" rel="noopener noreferrer">Open in new tab</a><a class="btn ghost sm" href="Ashwath_Sridhar_Resume.pdf?v=29" download>Download</a></span></div>
-    <object class="pdf" data="Ashwath_Sridhar_Resume.pdf?v=29#toolbar=0&navpanes=0&view=FitH" type="application/pdf" aria-label="Resume preview"><p>Your browser cannot show the preview. Use the buttons above to open or download the resume.</p></object>
+    <div class="doc-bar"><span class="tag">PDF</span><span class="doc-name">Ashwath_Sridhar_Resume.pdf</span><span class="doc-actions"><a class="btn sm" href="Ashwath_Sridhar_Resume.pdf" target="_blank" rel="noopener noreferrer">Open in new tab</a><a class="btn ghost sm" href="Ashwath_Sridhar_Resume.pdf" download>Download PDF</a></span></div>
+    <a class="preview" id="preview" href="resume-preview.png?v=31" target="_blank" rel="noopener" aria-label="Enlarge resume"><img src="resume-preview.png?v=31" alt="Full one-page resume of Ashwath Sridhar. Use Open in new tab for the text version." width="1615" height="2090" loading="lazy"></a>
   </div>
 </section>
 
@@ -138,13 +139,12 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
   <div class="conn part" data-ref="J1">
     <div class="conn-l">
       <h3>Let's connect</h3>
-      <p>I'm always interested in learning from engineers, connecting with technical teams, and hearing about opportunities in hardware and semiconductor design. If a project or experience here caught your attention, I'd be glad to talk about it.</p>
-      <p>Email is the fastest way to reach me.</p>
+      <p>I'm interested in internship and full-time opportunities in hardware design, embedded systems, and electrical engineering. If you're recruiting for a role that aligns with my experience, I'd be happy to connect.</p>
     </div>
     <ul class="pins">
       <li><a href="mailto:ashwathsridhar7@gmail.com"><span><small>Pin 1 · Email</small><strong>ashwathsridhar7@gmail.com</strong></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
       <li><a href="https://www.linkedin.com/in/ashwath-sridhar1/" target="_blank" rel="noopener noreferrer"><span><small>Pin 2 · LinkedIn</small><strong>linkedin.com/in/ashwath-sridhar1</strong></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
-      <li><a href="Ashwath_Sridhar_Resume.pdf?v=29" target="_blank" rel="noopener noreferrer"><span><small>Pin 3 · Resume</small><strong>Resume (PDF)</strong></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="Ashwath_Sridhar_Resume.pdf" download><span><small>Pin 3 · Resume</small><strong>Download PDF</strong></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
     </ul>
   </div>
 </section>
