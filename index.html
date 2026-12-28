@@ -40,8 +40,8 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
 #boot.go{animation:wipe .9s cubic-bezier(.7,0,.2,1) forwards}#boot.go::after{opacity:1;animation:edge .9s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes wipe{to{clip-path:inset(0 0 0 100%)}}@keyframes edge{to{transform:translateX(100vw)}}</style>
 <noscript><style>#boot,.menu{display:none}html:not(.booted){overflow:auto}.bar nav{display:flex!important}</style></noscript>
-<link rel="stylesheet" href="styles.css?v=31">
-<script src="content.js?v=31" defer></script><script src="script.js?v=31" defer></script>
+<link rel="stylesheet" href="styles.css?v=32">
+<script src="content.js?v=31" defer></script><script src="script.js?v=32" defer></script>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="boot-in">
@@ -59,7 +59,7 @@ html.booted #boot{display:none}html:not(.booted){overflow:hidden}
 </div></header>
 
 <main id="main" class="board">
-<svg class="bgtr" id="bgtr" aria-hidden="true"></svg>
+<div class="bgtr" id="bgtr" aria-hidden="true"></div>
 <div class="rail" id="rail" aria-hidden="true"><i id="lit"></i><b id="head"></b></div>
 <div id="probe" aria-hidden="true"></div>
 
