@@ -171,22 +171,7 @@
       return part;
     }
     function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
-    // Keep the text mask local to the hero. All other traces occupy empty section gutters.
     bands = [];
-    if (!small) {
-      var heroPanel = panel(0, 540);
-      var mr = board.getBoundingClientRect(), mask = mk('mask', {id:'keep',maskUnits:'userSpaceOnUse',x:0,y:0,width:W,height:540},heroPanel);
-      mk('rect', {width:W,height:540,fill:'#fff'},mask);
-      d.querySelectorAll('.hero h1, .hero .lead, .hero .cta, .hero .title-block').forEach(function(el) {
-        var r = el.getBoundingClientRect();
-        mk('rect',{x:r.left-mr.left-12,y:r.top-mr.top-10,width:r.width+24,height:r.height+20,rx:8,fill:'#000'},mask);
-      });
-      layer = mk('g',{mask:'url(#keep)'},heroPanel);
-    }
-    var bl0 = board.getBoundingClientRect(), rg = d.createRange(), hr = [];
-    rg.selectNodeContents(d.querySelector('.hero h1'));
-    if (rg.getClientRects) hr = [].slice.call(rg.getClientRects()).map(function (r) { var ih = r.height * .12; return { l: r.left - bl0.left - 4, r: r.right - bl0.left + 4, t: r.top - bl0.top + ih, b: r.bottom - bl0.top - ih }; });
-    function inText(x, y) { return hr.some(function (r) { return x > r.l && x < r.r && y > r.t && y < r.b; }); }
     function add(ops, x0, y0, cls, w) {
       var x = x0, y = y0, d = 'M' + x + ' ' + y, vs = [], len = 0;
       ops.forEach(function (o) {
@@ -199,20 +184,29 @@
       });
       var dim = mk('path', { d: d, 'class': 'dim' }), lt = mk('path', { d: d, 'class': 'lt ' + (cls || '') });
       dim.style.setProperty('--len', len); if (w) { dim.style.strokeWidth = w; lt.style.strokeWidth = w; } lt.style.strokeDasharray = '0 ' + len;
-      bands.push({ y: y0, len: len, lt: lt, v: vs.filter(function (p) { return !inText(p[0], p[1]); }).map(function (p) { return mk('circle', { cx: p[0], cy: p[1], r: 7 }); }) });
+      bands.push({ y: y0, len: len, lt: lt, v: vs.map(function (p) { return mk('circle', { cx: p[0], cy: p[1], r: 7 }); }) });
     }
-    /* Hero: five distinct buses behind the introduction, kept off the lead text and ending at the chip */
-    var bl = board.getBoundingClientRect(), rel = function (el) { var r = el.getBoundingClientRect(); return { t: r.top - bl.top, b: r.bottom - bl.top, l: r.left - bl.left, r: r.right - bl.left }; };
-    var lead = d.querySelector('.hero .lead'), ld = rel(lead), col = rel(lead.parentNode), sc = rel(d.querySelector('.hero .scope'));
-    var stacked = sc.l < col.r + 10, e = stacked ? sc.r : sc.l - 10, g = small ? 40 : 60, gx = stacked ? W - 10 : (col.r + sc.l) / 2;
-    function clear(lo, hi) { if (hi < ld.t - 14 || lo > ld.b + 14) return 0; var up = ld.t - 14 - hi, dn = ld.b + 14 - lo; return (lo + up >= 8 && Math.abs(up) < Math.abs(dn)) ? up : dn; }
-    function hero(ops, y0, lo, hi) { add(ops, 0, y0 + clear(lo, hi), 'bk'); }
-    if (!small) {
-    hero([['h', e * .2], ['d', g, g], ['o'], ['h', e * .6], ['d', g, -g], ['o'], ['h', e]], 90, 90, 90 + g);
-    hero([['h', e * .15], ['d', g, g], ['h', e * .5], ['d', g, -g], ['h', e * .72], ['d', g, g], ['o'], ['h', e]], 150, 150, 150 + g);
-    hero([['h', e * .28], ['d', g, -g], ['o'], ['h', e * .7], ['d', g, g], ['o'], ['h', e]], 330, 330 - g, 330);
-    hero([['h', e * .1], ['d', g, g], ['h', e * .46], ['d', g, -g], ['o'], ['h', e]], 400, 400, 400 + g);
-    add([['v', 520], ['o']], gx, 0, 'bk');
+    // Route copper through real layout gaps instead of covering paths with text masks.
+    if (!small && !matchMedia("(max-width:760px)").matches) {
+      var hero = $('.hero-in'), copy = hero.firstElementChild;
+      var scope = $('.hero .scope'), lead = $('.hero .lead'), cta = $('.hero .cta');
+      var left = hero.getBoundingClientRect().left - board.getBoundingClientRect().left;
+      var right = left + copy.offsetWidth;
+      var stacked = scope.offsetTop > copy.offsetTop;
+      var bus = stacked ? right + 9 : right + (scope.offsetLeft - copy.offsetWidth) / 2;
+      // Offset measurements stay stable while the heading fades in.
+      var top = hero.parentNode.offsetTop + hero.offsetTop;
+      var middle = top + lead.offsetTop - 11;
+      var lower = top + cta.offsetTop - 13;
+      var end = lower + 54;
+      layer = panel(0, end + 14);
+      var bend = Math.round(left + copy.offsetWidth * .28);
+      var pin = stacked ? right - 30 : bus + 100;
+      add([['h',bend],['d',12,-12],['h',pin],['o']],0,top-36,'bk',3.5);
+      add([['h',bend+8],['d',12,-12],['h',pin-64],['o']],0,top-16,'bk',3.5);
+      add([['h',left-36],['d',20,20],['h',bus],['o']],0,middle-20,'bk',3.5);
+      add([['h',left-36],['d',20,-20],['h',bus],['o']],0,lower+20,'bk',3.5);
+      add([['o'],['v',end],['o']],bus,top+30,'bk',3.5);
     }
     /* Gaps between sections: a freshly composed set of traces in each, kept clear of text */
     secs.forEach(function (e, i) {
